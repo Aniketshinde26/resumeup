@@ -45,7 +45,7 @@ User.init(
       allowNull: true,
     },
     refreshToken: {
-      type: DataTypes.STRING,
+      type: DataTypes.TEXT,
       allowNull: true,
     },
     googleId: {
