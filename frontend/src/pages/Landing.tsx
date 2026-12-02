@@ -6,6 +6,7 @@ import GridBackground from "../layouts/Gridbackground";
 import ActionPanel from "../components/ActionPanel";
 import ThemeToggle from "../components/ThemeToggle";
 import LanguageToggle from "../components/LanguageToggle";
+import Logo from "../components/Logo";
 
 const features = [
   { icon: Gift, titleKey: "feature_free_title", descKey: "feature_free_desc" },
@@ -93,7 +94,7 @@ export default function Landing() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-20 gap-4">
               <Link to="/" className="flex items-center gap-2.5 shrink-0">
-                <img src="/logo.png" alt="ResumePro" className="w-9 h-9 object-contain" />
+                <Logo className="w-15 h-9 object-contain" />
                 <div className="flex items-center gap-0 tracking-tight">
                   <span
                     className="font-bold text-base sm:text-xl"
@@ -152,28 +153,38 @@ export default function Landing() {
         </header>
 
         <main className="flex-1">
-          <div className="relative z-0 w-full flex items-center justify-center px-4 py-16 sm:py-24">
-            <div ref={heroContentRef} className="text-center max-w-3xl mx-auto will-change-transform">
-              <img
-                src="/logo.png"
-                alt="ResumePro"
-                className="w-24 h-24 mx-auto object-contain mb-8"
-              />
+          <div className="relative z-0 w-full flex items-center justify-center px-4 py-16 sm:py-24 overflow-hidden">
+            <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-green-500/10 blur-3xl animate-soft-float" />
+            <div className="pointer-events-none absolute bottom-0 right-1/4 h-52 w-52 rounded-full bg-slate-500/10 blur-3xl animate-fade-in" />
+            <div ref={heroContentRef} className="relative text-center max-w-3xl mx-auto will-change-transform">
+              <Logo className="w-40 h-24 mx-auto object-contain mb-8 animate-fade-up" />
 
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.3]">
-                <span className="block" style={{ color: "var(--color-landing-title)" }}>
+                <span
+                  className="block animate-fade-up"
+                  style={{ color: "var(--color-landing-title)", animationDelay: "80ms" }}
+                >
                   {t("hero_title_1")}
                 </span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-slate-700 to-green-600 dark:from-slate-200 dark:to-green-500">
+                <span
+                  className="block text-transparent bg-clip-text bg-gradient-to-r from-slate-700 to-green-600 dark:from-slate-200 dark:to-green-500 animate-fade-up"
+                  style={{ animationDelay: "160ms" }}
+                >
                   {t("hero_title_2")}
                 </span>
               </h1>
 
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              <p
+                className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400 animate-fade-up"
+                style={{ animationDelay: "240ms" }}
+              >
                 {t("hero_subtitle")}
               </p>
 
-              <p className="mt-5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <p
+                className="mt-5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 animate-fade-up"
+                style={{ animationDelay: "320ms" }}
+              >
                 {t("hero_trust")}
               </p>
             </div>
@@ -196,10 +207,11 @@ export default function Landing() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {features.map(({ icon: Icon, titleKey, descKey }) => (
+                {features.map(({ icon: Icon, titleKey, descKey }, index) => (
                   <div
                     key={titleKey}
-                    className="rounded-3xl border border-(--color-border-subtle) bg-(--color-card-bg) p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                    className="rounded-3xl border border-(--color-border-subtle) bg-(--color-card-bg) p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all animate-fade-up"
+                    style={{ animationDelay: `${index * 90}ms` }}
                   >
                     <div className="w-11 h-11 rounded-xl bg-green-600/10 text-green-600 dark:text-green-500 flex items-center justify-center mb-4">
                       <Icon size={22} strokeWidth={2} />
@@ -217,7 +229,7 @@ export default function Landing() {
           </section>
 
           <section className="w-full px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
-            <div className="max-w-4xl mx-auto rounded-3xl border border-(--color-border-subtle) bg-(--color-card-bg) px-6 py-12 sm:px-12 text-center shadow-sm">
+            <div className="max-w-4xl mx-auto rounded-3xl border border-(--color-border-subtle) bg-(--color-card-bg) px-6 py-12 sm:px-12 text-center shadow-sm animate-fade-up">
               <h2
                 className="text-2xl sm:text-3xl font-extrabold tracking-tight"
                 style={{ color: "var(--color-landing-title)" }}
@@ -258,7 +270,7 @@ export default function Landing() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
               <div>
                 <Link to="/" className="flex items-center gap-2.5 w-fit">
-                  <img src="/logo.png" alt="ResumePro" className="w-7 h-7 object-contain" />
+                  <Logo className="w-7 h-7 object-contain" />
                   <div className="flex items-center tracking-tight">
                     <span className="font-bold" style={{ color: "var(--color-title-intro)" }}>
                       Resume

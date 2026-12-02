@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { useGithubAuth } from "../hooks/useGithubAuth";
 import { useTranslation } from "react-i18next";
 import ActionPanel from "../components/ActionPanel";
+import Logo from "../components/Logo";
 import GridBackground from "../layouts/Gridbackground";
 
 export default function Register() {
@@ -41,11 +42,7 @@ export default function Register() {
 
               <div className="relative z-10">
                 <div className="flex items-center gap-2.5 mb-8">
-                  <img
-                    src="/logo.png"
-                    alt="ResumePro"
-                    className="w-8 h-8 object-contain shrink-0 drop-shadow-md"
-                  />
+                  <Logo variant="light" className="h-9 w-auto object-contain shrink-0 drop-shadow-md" />
                   <div className="flex items-center gap-0 tracking-tight">
                     <span className="font-bold text-xl" style={{ color: 'var(--color-form-login)' }}>
                       Resume
