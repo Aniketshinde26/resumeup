@@ -3,6 +3,7 @@ import { Link, useLocation, Outlet, useNavigate } from "react-router-dom";
 import { LayoutDashboard, FileText, Search, PenTool, LogOut, Languages, ChevronRight, Check, Menu, X} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ThemeToggle from "../components/ThemeToggle";
+import Logo from "../components/Logo";
 import { useAuth } from "../context/auth-context";
 
 export default function DashboardLayout() {
@@ -79,11 +80,7 @@ return (
                   ${isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
         
         <div className="h-24 flex items-center px-[26px] overflow-hidden shrink-0">
-          <img
-            src="/logo.png"
-            alt="ResumePro"
-            className="w-8 h-8 object-contain shrink-0 drop-shadow-md"
-          />
+          <Logo className="h-8 w-auto object-contain shrink-0 drop-shadow-md" />
           <div className="ml-4 flex items-center gap-0 tracking-tight whitespace-nowrap md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
             <span className="text-slate-900  font-bold text-xl" style={{ color: 'var(--color-text-main)' }}>
               Resume

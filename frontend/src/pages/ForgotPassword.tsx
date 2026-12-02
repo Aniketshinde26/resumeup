@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GridBackground from "../layouts/Gridbackground";
 import FieldError from "../components/ui/FieldError";
+import Logo from "../components/Logo";
 
 export default function ForgotPassword() {
   const { email, setEmail, message, error, loading, fieldErrors, handleForgotPassword } = useForgotPassword();
@@ -19,11 +20,7 @@ export default function ForgotPassword() {
 
           <div className="mb-8 text-center relative z-10">
             <div className="flex items-center justify-center gap-2.5 mb-4">
-              <img
-                src="/logo.png"
-                alt="ResumePro"
-                className="w-8 h-8 object-contain shrink-0 drop-shadow-md"
-              />
+              <Logo className="h-9 w-auto object-contain shrink-0 drop-shadow-md" />
               <div className="flex items-center gap-0 tracking-tight text-xl">
                 <span className="font-bold" style={{ color: 'var(--color-brand-name)' }}>
                   Resume
