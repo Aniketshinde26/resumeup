@@ -156,4 +156,45 @@ describe("refreshAccessToken", () => {
     expect(next).toHaveBeenCalledWith(expect.any(UnauthorizedError));
     expect(res.status).not.toHaveBeenCalled();
   });
+
+  it("rejects an invalid refresh token", async () => {
+    const { res, next } = setup();
+
+    await invoke({ refreshToken: "not-a-valid-jwt" }, res, next);
+
+    expect(findByPkMock).not.toHaveBeenCalled();
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith(expect.any(ForbiddenError));
+    expect(res.status).not.toHaveBeenCalled();
+  });
+
+  it("rejects when the refresh token user no longer exists", async () => {
+    const { res, next } = setup();
+    const refreshToken = refreshTokenFor(999, 0);
+    findByPkMock.mockResolvedValue(null);
+
+    await invoke({ refreshToken }, res, next);
+
+    expect(findByPkMock).toHaveBeenCalledWith(999);
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith(expect.any(ForbiddenError));
+    expect(res.cookie).not.toHaveBeenCalled();
+    expect(res.status).not.toHaveBeenCalled();
+  });
+
+  it("rejects when refresh token rotation loses the race", async () => {
+    const { res, next } = setup();
+    const oldRefreshToken = refreshTokenFor(7, 2);
+    findByPkMock.mockResolvedValue(userFor(oldRefreshToken, 2));
+    updateMock.mockResolvedValueOnce([0]);
+
+    await invoke({ refreshToken: oldRefreshToken }, res, next);
+
+    expect(updateMock).toHaveBeenCalledWith(
+      { refreshToken: expect.any(String) },
+      { where: { id: 7, refreshToken: oldRefreshToken, tokenVersion: 2 } },
+    );
+    expect(next).toHaveBeenCalledWith(expect.any(ForbiddenError));
+    expect(res.status).not.toHaveBeenCalled();
+  });
 });

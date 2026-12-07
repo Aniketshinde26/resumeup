@@ -85,4 +85,17 @@ describe("verifyToken", () => {
     expect(findByPkMock).not.toHaveBeenCalled();
     expect(next).toHaveBeenCalledWith(expect.any(UnauthorizedError));
   });
+
+  it("rejects an expired access token", async () => {
+    const expiredToken = jwt.sign(
+      { id: 7, email: "user@example.com", tokenVersion: 2 },
+      "test-access-secret",
+      { expiresIn: -1 },
+    );
+
+    const { next } = await invoke(`Bearer ${expiredToken}`);
+
+    expect(findByPkMock).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith(expect.any(UnauthorizedError));
+  });
 });
