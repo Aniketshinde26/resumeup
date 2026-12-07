@@ -173,6 +173,18 @@ describe("logoutUser", () => {
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
+  it("ignores an invalid refresh cookie when no access token is sent", async () => {
+    const { res, next } = setup();
+
+    await invoke({ cookies: { refreshToken: "not-a-valid-jwt" } }, res, next);
+
+    expect(findByPkMock).not.toHaveBeenCalled();
+    expect(updateMock).not.toHaveBeenCalled();
+    expect(res.clearCookie).toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(next).not.toHaveBeenCalled();
+  });
+
   it("reports success when the token version is already stale", async () => {
     const { res, next } = setup();
     updateMock.mockResolvedValueOnce([0]);
