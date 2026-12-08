@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import api, { setAccessToken as setAxiosToken } from '../api/axios'; 
 import type { User } from '../types/user';
 import { AuthContext } from './auth-context';
@@ -8,6 +8,7 @@ let memoryToken: string | null = null;
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const didInit = useRef(false);
 
   const setAccessToken = (token: string | null) => {
     memoryToken = token;
@@ -33,6 +34,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    if (didInit.current) return;
+    didInit.current = true;
+
     const verifySession = async () => {
       try {
         const response = await api.post<{ user: User; accessToken: string }>('/auth/refresh');

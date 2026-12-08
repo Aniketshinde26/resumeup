@@ -70,7 +70,7 @@ return (
       <button
         onClick={() => setIsSidebarOpen((v) => !v)}
         aria-label="Toggle navigation"
-        className="md:hidden fixed top-3 left-3 z-[60] p-2 rounded-xl bg-(--color-card-bg) border border-(--color-border-subtle) shadow-lg active:scale-95 transition-transform"
+        className="md:hidden fixed top-3 right-3 z-[60] p-2 rounded-xl bg-(--color-card-bg) border border-(--color-border-subtle) shadow-lg active:scale-95 transition-transform"
       >
         {isSidebarOpen ? <X size={22} className="text-slate-600 dark:text-slate-200" /> : <Menu size={22} className="text-slate-600 dark:text-slate-200" />}
       </button>
@@ -79,13 +79,15 @@ return (
                   fixed inset-y-0 left-0 z-50 md:static md:z-auto w-[280px] md:w-[80px] md:hover:w-[280px] shrink-0 shadow-xl shadow-slate-200/50 dark:shadow-none
                   ${isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
         
-        <div className="h-24 flex items-center px-[26px] overflow-hidden shrink-0">
-          <Logo className="h-8 w-auto object-contain shrink-0 drop-shadow-md" />
-          <div className="ml-4 flex items-center gap-0 tracking-tight whitespace-nowrap md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-            <span className="text-slate-900  font-bold text-xl" style={{ color: 'var(--color-text-main)' }}>
-              Resume
-            </span>
-            <span className="text-green-600 font-bold text-xl">Pro</span>
+        <div className="h-24 flex items-center px-6 overflow-hidden shrink-0">
+          <div className="flex flex-col items-center gap-1 min-w-0">
+            <Logo className="h-8 w-auto max-w-full object-contain drop-shadow-md" />
+            <div className="flex items-center tracking-tight whitespace-nowrap md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 -ml-2">
+              <span className="font-bold text-base leading-none" style={{ color: 'var(--color-text-main)' }}>
+                Resume
+              </span>
+              <span className="text-green-600 font-bold text-base leading-none">Pro</span>
+            </div>
           </div>
         </div>
 
